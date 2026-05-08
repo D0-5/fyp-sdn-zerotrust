@@ -1,6 +1,6 @@
 # SDN & Zero Trust Network Lab
 
-Final Year Project — BSc (Hons) Computer Networks & Systems Management, TUS Midwest
+Final Year Project/ BSc (Hons) Computer Networks & Systems Management, TUS Midwest
 
 A fully implemented Software-Defined Networking (SDN) and Zero Trust lab hosted on Proxmox. The lab uses Faucet as the OpenFlow controller, Open vSwitch as the dataplane, OPNsense as the trunk router/firewall, LLDAP and Keycloak for identity and authentication, and Grafana/Prometheus/CrowdSec for monitoring and threat detection. A Kali Linux VM is included for adversarial testing.
 
@@ -64,11 +64,11 @@ All VMs are tagged `fyp` in Proxmox and connect to `ovsbr0` (the OVS bridge mana
 
 ## Stack
 
-### SDN — Faucet + Open vSwitch
+### SDN - Faucet + Open vSwitch
 
 Faucet controls `ovsbr0` via OpenFlow (ports 6653/6654). The dataplane is Open vSwitch 3.5.0. VLAN policy is defined in `faucet/faucet.yaml`. Gauge collects per-port stats every 10 seconds and exposes them to Prometheus on port 9303.
 
-### Firewall — OPNsense
+### Firewall - OPNsense
 
 OPNsense acts as the inter-VLAN router via a tagged trunk on port 1 of `ovsbr0`. Firewall rules are provisioned via the OPNsense REST API using `OPNsense/fw_setup.sh`. The rule logic enforces:
 
@@ -78,11 +78,11 @@ OPNsense acts as the inter-VLAN router via a tagged trunk on port 1 of `ovsbr0`.
 - Post-auth full access for Admin VLAN
 - Management VLAN unrestricted
 
-### Identity — LLDAP + Keycloak
+### Identity - LLDAP + Keycloak
 
 LLDAP provides a lightweight LDAP directory (`dc=sdn,dc=local`) as the user store. Keycloak sits in front of it, handling OAuth2/OIDC flows. Grafana authenticates via Keycloak using the `sdn` realm — users in the `network-admins` group receive Admin role, all others get Viewer.
 
-### Monitoring — Prometheus + Grafana + CrowdSec
+### Monitoring - Prometheus + Grafana + CrowdSec
 
 Prometheus scrapes:
 - Faucet controller metrics (`:9302`)
@@ -92,11 +92,11 @@ Prometheus scrapes:
 - CrowdSec metrics (`:6060`)
 
 Grafana dashboards included:
-- **SDN Network Overview** — OVS port stats, flow activity
-- **OPNsense Exporter** — firewall interface metrics
-- **OPNsense System** — full system dashboard
-- **CrowdSec Metrics** — per-bouncer and per-scenario stats
-- **CrowdSec Overview** — top attackers, decision timeline
+- **SDN Network Overview** - OVS port stats, flow activity
+- **OPNsense Exporter** - firewall interface metrics
+- **OPNsense System** - full system dashboard
+- **CrowdSec Metrics** - per-bouncer and per-scenario stats
+- **CrowdSec Overview** - top attackers, decision timeline
 
 ---
 
@@ -135,7 +135,7 @@ Grafana dashboards included:
 
 ### Sensitive values
 
-The `docker-compose.yml` references the following environment variables — set these in a `.env` file (not committed):
+The `docker-compose.yml` references the following environment variables - set these in a `.env` file (not committed):
 
 ```env
 PASS=<lldap and keycloak admin password>
@@ -180,4 +180,4 @@ In Grafana: Dashboards → Import → Upload JSON file → select each file from
 
 ## Author
 
-Dylan O'Shea — [github.com/D0-5](https://github.com/D0-5)
+Dylan O'Shea - [github.com/D0-5](https://github.com/D0-5)
