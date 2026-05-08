@@ -12,24 +12,24 @@ A fully implemented Software-Defined Networking (SDN) and Zero Trust lab hosted 
                         ┌─────────────────────────────────────────────┐
                         │              Proxmox Host                   │
                         │                                             │
-                        │  ┌──────────┐    ┌─────────────────────┐   │
-                        │  │ OPNsense │    │   Faucet Controller  │   │
-                        │  │  (trunk) │    │  + Gauge (metrics)   │   │
-                        │  └────┬─────┘    └──────────┬──────────┘   │
-                        │       │ tagged trunk          │ OpenFlow     │
-                        │  ┌────▼──────────────────────▼──────────┐  │
-                        │  │           OVS Bridge (ovsbr0)         │  │
-                        │  └───┬──────┬──────┬──────┬──────┬──────┘  │
+                        │  ┌──────────┐    ┌─────────────────────┐    │
+                        │  │ OPNsense │    │   Faucet Controller │    │
+                        │  │  (trunk) │    │  + Gauge (metrics)  │    │
+                        │  └────┬─────┘    └───────────┬─────────┘    │
+                        │       │ tagged trunk         │ OpenFlow     │
+                        │  ┌────▼──────────────────────▼──────────┐   │
+                        │  │           OVS Bridge (ovsbr0)        │   │
+                        │  └───┬──────┬──────┬──────┬──────┬──────┘   │
                         │      │      │      │      │      │          │
-                        │   VLAN10 VLAN20 VLAN30 VLAN40 VLAN99       │
-                        │   Admin  Empl. Client Unkn.  Mgmt          │
+                        │   VLAN10 VLAN20 VLAN30 VLAN40 VLAN99        │
+                        │   Admin  Empl.  Client  Unkn.  Mgmt         │
                         │                                             │
-                        │  ┌──────────┐  ┌──────────┐  ┌─────────┐  │
-                        │  │   Kali   │  │ LLDAP +  │  │  Test   │  │
-                        │  │ Attacker │  │ Keycloak │  │ Machine │  │
-                        │  └──────────┘  │ Grafana  │  └─────────┘  │
-                        │                │ Prometheus│               │
-                        │                └──────────┘               │
+                        │  ┌──────────┐  ┌──────────┐  ┌─────────┐    │
+                        │  │   Kali   │  │ LLDAP +  │  │  Test   │    │
+                        │  │ Attacker │  │ Keycloak │  │ Machine │    │
+                        │  └──────────┘  │ Grafana  │  └─────────┘    │
+                        │                │Prometheus│                 │
+                        │                └──────────┘                 │
                         └─────────────────────────────────────────────┘
 ```
 
