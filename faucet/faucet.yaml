@@ -1,0 +1,42 @@
+vlans:
+  admin:
+    vid: 10
+    description: Administrative
+  employees:
+    vid: 20
+    description: Employees
+  clients:
+    vid: 30
+    description: Clients
+  unknown:
+    vid: 40
+    description: Unknown
+  mgmt:
+    vid: 99
+    description: mgmt
+dps:
+  ovsbr0:
+    dp_id: 0x0000EE98297BA143
+    hardware: "Open vSwitch"
+    interfaces:
+      8:
+        name: employee
+        native_vlan: employees
+      6:
+        name: unknown_device
+        native_vlan: unknown
+      5:
+        name: client-employee
+        native_vlan: admin
+      4:
+        name: Prometheus-faucet-link
+        native_vlan: mgmt
+      3:
+        name: sdn-test-machine
+        native_vlan: mgmt
+      2:
+        name: sdn-lldapkeycloak
+        native_vlan: mgmt
+      1:
+        name: opnsense-trunk
+        tagged_vlans: [admin, employees, clients, unknown, mgmt]

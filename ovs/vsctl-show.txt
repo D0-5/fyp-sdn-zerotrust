@@ -1,0 +1,25 @@
+13d752b2-4cb8-4e7c-abf5-df6a0e6795c1
+    Bridge ovsbr0
+        Controller "tcp:127.0.0.1:6654"
+            is_connected: true
+        Controller "tcp:127.0.0.1:6653"
+            is_connected: true
+        Port tap4003i0
+            Interface tap4003i0
+        Port tap4001i0
+            Interface tap4001i0
+        Port tap4005i0
+            Interface tap4005i0
+        Port mgmt0
+            Interface mgmt0
+                type: internal
+        Port tap4002i0
+            Interface tap4002i0
+        Port tap4000i1
+            Interface tap4000i1
+        Port ovsbr0
+            Interface ovsbr0
+                type: internal
+        Port tap4004i0
+            Interface tap4004i0
+    ovs_version: "3.5.0"

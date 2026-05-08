@@ -1,0 +1,20 @@
+faucet_configs:
+  - '/etc/faucet/faucet.yaml'
+
+watchers:
+  port_status_poller:
+    type: 'port_state'
+    all_dps: true
+    db: 'prometheus'
+
+  port_stats_poller:
+    type: 'port_stats'
+    all_dps: true
+    interval: 10
+    db: 'prometheus'
+
+dbs:
+  prometheus:
+    type: 'prometheus'
+    prometheus_addr: '0.0.0.0'
+    prometheus_port: 9303
